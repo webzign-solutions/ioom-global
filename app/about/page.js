@@ -208,7 +208,7 @@ export default function AboutPage(){
 
   <style>{`
    nav a.act{color:var(--blue);box-shadow:0 2px var(--gold)}
-   .ab-hero{position:relative;background:linear-gradient(120deg,#0b4da2b8,#2563eba3),url("/img/hero1.webp") center 25%/cover no-repeat;color:#fff;min-height:clamp(220px,26vw,360px);display:flex;align-items:center;padding:48px 0;overflow:hidden}
+  .ab-hero{position:relative;background:linear-gradient(120deg,#0b4da2b8,#2563eba3),url("/img/about-banner.webp") center/cover no-repeat;color:#fff;min-height:clamp(220px,28vw,380px);display:flex;align-items:center;padding:48px 0;overflow:hidden}
    .ab-hero-in{position:relative;z-index:2;text-align:center;padding:12px 20px;animation:up .6s both}
    .ab-hero h1{margin:0 0 8px;font-size:clamp(1.8rem,3.6vw,2.6rem)}
    .ab-bc{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:99px;background:#ffffff1f;border:1px solid #ffffff38;font-size:.92rem}
