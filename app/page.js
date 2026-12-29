@@ -16,7 +16,7 @@ export default function Home(){
  const send=e=>{e.preventDefault();const d=new FormData(e.target);
   location.href=`mailto:info@ioomglobal.com?subject=Course enquiry&body=${encodeURIComponent([...d].map(x=>x.join(": ")).join("\n"))}`};
  return <>
- <header><img src="/img/logo.png" alt="IOOM Global"/>
+ <header><img src="/img/logo.webp" alt="IOOM Global"/>
   <button className="menu" aria-label="Menu" aria-expanded={open} onClick={()=>setOpen(!open)}>☰</button>
   <nav className={open?"open":""}>{nav.map(([t,h])=><a key={h} href={"#"+h} onClick={()=>setOpen(false)}>{t}</a>)}<a className="btn blue" href="#contact" onClick={()=>setOpen(false)}>Enquire Now</a></nav></header>
  <section id="home" className="hero" onMouseEnter={()=>setPause(true)} onMouseLeave={()=>setPause(false)}>
@@ -106,7 +106,7 @@ export default function Home(){
   <form onSubmit={send}><input name="Name" placeholder="Your Name" required/><input name="Phone" type="tel" placeholder="Phone Number" required/><input name="Email" type="email" placeholder="Email Address" required/>
    <select name="Programme" defaultValue=""><option value="">Select Programme</option>{programs.map(p=><option key={p[1]}>{p[1]}</option>)}</select><button className="btn">Enquire Now →</button></form></div></section>
  <footer><div className="wrap fgrid">
-  <div><img className="flogo" src="/img/logo.png" alt="IOOM Global" style={{background:"none",padding:0}}/><p>Practical Business &amp; Professional Training</p><p className="soc">{["in","ig","f","▶"].map(x=><a key={x} href="#">{x}</a>)}</p></div>
+  <div><img className="flogo" src="/img/logo.webp" alt="IOOM Global" style={{background:"none",padding:0}}/><p>Practical Business &amp; Professional Training</p><p className="soc">{["in","ig","f","▶"].map(x=><a key={x} href="#">{x}</a>)}</p></div>
   <div><h3>Quick Links</h3>{nav.map(([t,h])=><a key={h} href={"#"+h}>{t}</a>)}<a href="#career">Corporate Training</a></div>
   <div className="fprog"><h3>Training Programmes</h3><div>{programs.map((p,n)=><a key={p[1]} href="#programs"><img src={img(p[3])} alt=""/>{p[1]}</a>)}</div></div></div>
  <div className="wrap bar"><span><Icon n="pin"/> IOOM Global – Institute of Own Management</span><a href={"tel:"+PHONE.replace(/ /g,"")}><Icon n="phone"/> {PHONE}</a><a href="mailto:info@ioomglobal.com"><Icon n="mail"/> info@ioomglobal.com</a><span><Icon n="globe"/> www.ioomglobal.com</span></div>
