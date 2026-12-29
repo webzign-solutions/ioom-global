@@ -91,3 +91,12 @@ blockquote:before{content:"❝";display:block;font-size:40px;line-height:1;color
 #about .three>div:hover span{background:var(--gold);color:var(--navy);rotate:360deg}
 @keyframes rise{from{opacity:0;transform:translateY(50px) scale(.85)}}
 @media(prefers-reduced-motion:reduce){#about .three>div,#about .three span{animation:none!important}}
+
+/* floating call & whatsapp */
+.float{position:fixed;right:20px;bottom:20px;z-index:20;display:flex;flex-direction:column;gap:12px}
+.float a{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:24px;box-shadow:0 6px 18px #07215c40;transition:transform .25s,box-shadow .25s}
+.float a:hover{transform:translateY(-3px) scale(1.06);box-shadow:0 10px 24px #07215c55}
+.float .call{background:var(--blue)}
+.float .wa{background:#25d366}
+.float svg{width:26px;height:26px}
+@media(max-width:560px){.float{right:14px;bottom:14px;gap:10px}.float a{width:46px;height:46px;font-size:21px}.float svg{width:23px;height:23px}}
