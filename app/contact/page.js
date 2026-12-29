@@ -9,8 +9,8 @@ const nav=[
  ["About Us","/about"],
  ["Training Programs","/#programs"],
  ["Placement","/#career"],
- ["Blog","/#blog"],
- ["Contact Us","/#"]
+ ["Blog","/blog"],
+ ["Contact Us","/contact"]
 ];
 
 const img=n=>`/img/${n}.webp`;
@@ -36,7 +36,7 @@ export default function ContactPage(){
 
  return <>
   <header>
-   <Link href="/"><img src="/img/logo.png" alt="IOOM Global"/></Link>
+   <Link href="/"><img src="/img/logo-new.webp" alt="IOOM Global"/></Link>
    <button className="menu" aria-label="Menu" aria-expanded={open} onClick={()=>setOpen(!open)}>☰</button>
    <nav className={open?"open":""}>
     {nav.map(([t,h])=><Link key={t} href={h} className={h==="/contact"?"act":""} onClick={()=>setOpen(false)}>{t}</Link>)}
@@ -128,7 +128,7 @@ export default function ContactPage(){
   <footer>
    <div className="wrap fgrid">
     <div>
-     <img className="flogo" src="/img/logo.png" alt="IOOM Global" style={{background:"none",padding:0}}/>
+     <img className="flogo" src="/img/logo-new.webp" alt="IOOM Global" style={{background:"none",padding:0}}/>
      <p>Practical Business &amp; Professional Training</p>
      <p className="soc">{["in","ig","f","▶"].map(x=><a key={x} href="#">{x}</a>)}</p>
     </div>
@@ -143,7 +143,7 @@ export default function ContactPage(){
     </div>
    </div>
    <div className="wrap bar">
-    <span><Icon n="pin"/> 3rd Floor, RV Trade Centre, Patturaikkal, Thrissur, Kerala 680022</span>
+    <span><Icon n="pin"/> IOOM Global – Institute of Own Management</span>
     <a href={"tel:"+PHONE.replace(/ /g,"")}><Icon n="phone"/> {PHONE}</a>
     <a href="mailto:info@ioomglobal.com"><Icon n="mail"/> info@ioomglobal.com</a>
     <span><Icon n="globe"/> www.ioomglobal.com</span>
