@@ -18,7 +18,7 @@ export default function Home(){
  return <>
  <header><img src="/img/logo.png" alt="IOOM Global"/>
   <button className="menu" aria-label="Menu" aria-expanded={open} onClick={()=>setOpen(!open)}>☰</button>
-   <nav className={open?"open":""}>{nav.map(([t,h])=><a key={h} href={"#"+h} onClick={()=>setOpen(false)}>{t}</a>)}<a className="btn blue" href="#contact" onClick={()=>setOpen(false)}>Enquire Now</a></nav></header>
+  <nav className={open?"open":""}>{nav.map(([t,h])=><a key={h} href={"#"+h} onClick={()=>setOpen(false)}>{t}</a>)}<a className="btn blue" href="#contact" onClick={()=>setOpen(false)}>Enquire Now</a></nav></header>
  <section id="home" className="hero" onMouseEnter={()=>setPause(true)} onMouseLeave={()=>setPause(false)}>
   {slides.map(([p,a,b,c],i)=><div key={p} className={"slide"+(i===s?" on":"")} inert={i!==s}>
    <div className="pic" style={{backgroundImage:`url(${img(p)})`}}/>
@@ -38,7 +38,7 @@ export default function Home(){
    <Three l={[["bank","Professional Training Institute"],["people","Business-Focused Curriculum"],["growth","Job-Ready Skills"]]}/></div></section>
  <section id="programs" className="wrap"><style>{`
    .card{height:235px}
-   #programs{padding-top:24px;padding-bottom:24px}
+   #programs{padding-top:24px;padding-bottom:64px}
    .card>img{height:100px}
    .card .body{inset:90px 0 0;padding:8px 12px}
    .card .body .title{margin-bottom:6px}
@@ -64,8 +64,8 @@ export default function Home(){
    <ul className="approach">{["Demonstrations of accounting and business software","Industry-oriented classroom sessions and online learning","Practical assignments and case studies","Sample business transactions and accounting exercises","Financial reporting and MIS preparation","Audit documentation exercises","UAE VAT, Corporate Tax and e-Invoicing exercises","Business communication and workplace preparation","Assessments and performance feedback"].map((t,i)=><li key={t} style={{"--d":.3+i*.12+"s"}}>{t}</li>)}</ul>
    <Three l={[["gear","Hands-on Training"],["layers","Business Case Studies"],["laptop","Tools & Software Exposure"]]}/></div>
   <style>{`
-   .approach{margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
-   .approach li{font-size:.82rem;line-height:1.35}
+   .approach{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+   .approach li{font-size:.84rem;line-height:1.4}
    .approach li:last-child{grid-column:1/-1}
    @media(min-width:1001px){.learn{grid-template-columns:2fr 3fr}}
    .learn>div{padding:28px 3vw}.learn h2{margin-bottom:8px}.learn h3{margin-top:14px!important;font-size:1rem}
@@ -73,7 +73,7 @@ export default function Home(){
    .learn .three{margin-top:14px;gap:8px}.learn .three>div{padding:8px 6px;font-size:.82rem}.learn .three span{font-size:28px}
    @media(max-width:1000px){.learn>img{contain:none;max-height:260px}}
    @media(max-width:560px){.approach{grid-template-columns:1fr}}
-   .approach li{padding:6px 10px;border-radius:10px;background:#ffffff14;border-left:4px solid var(--gold);transition:translate .3s,background .3s,color .3s}
+   .approach li{padding:10px 14px;border-radius:10px;background:#ffffff14;border-left:4px solid var(--gold);transition:translate .3s,background .3s,color .3s}
    .learn .rv.in .approach li{animation:up .6s var(--d) both}
    .approach li:hover{translate:10px 0;background:#fff;color:var(--navy)}
   `}</style></section>
