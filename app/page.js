@@ -18,7 +18,7 @@ export default function Home(){
  return <>
  <header><img src="/img/logo.png" alt="IOOM Global"/>
   <button className="menu" aria-label="Menu" aria-expanded={open} onClick={()=>setOpen(!open)}>☰</button>
-  <nav className={open?"open":""}>{nav.map(([t,h])=><a key={h} href={"#"+h} onClick={()=>setOpen(false)}>{t}</a>)}<a className="btn blue" href="#contact">Enquire Now</a></nav></header>
+   <nav className={open?"open":""}>{nav.map(([t,h])=><a key={h} href={"#"+h} onClick={()=>setOpen(false)}>{t}</a>)}<a className="btn blue" href="#contact" onClick={()=>setOpen(false)}>Enquire Now</a></nav></header>
  <section id="home" className="hero" onMouseEnter={()=>setPause(true)} onMouseLeave={()=>setPause(false)}>
   {slides.map(([p,a,b,c],i)=><div key={p} className={"slide"+(i===s?" on":"")} inert={i!==s}>
    <div className="pic" style={{backgroundImage:`url(${img(p)})`}}/>
