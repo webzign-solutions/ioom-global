@@ -1,8 +1,10 @@
 "use client";
 import {useEffect,useState} from "react";
+import Link from "next/link";
 import {DEV,PHONE,slides,features,programs,join,why,reviews,articles} from "../components/data";
 import Icon from "../components/icons";
-const nav=[["Home","home"],["About Us","about"],["Training Programs","programs"],["Placement","career"],["Blog","blog"],["Contact Us","contact"]];
+const nav=[["Home","#home"],["About Us","/about"],["Training Programmes","/programs"],["Online Programmes","/online-programs"],
+ ["Admissions","/admissions"],["Blog","/blog"],["Contact Us","/contact"]];
 const img=n=>`/img/${n}.webp`;
 const Ticks=({l})=><ul className="ticks">{l.map((t,i)=><li key={t} style={{animationDelay:i*.1+"s"}}>{t}</li>)}</ul>;
 const Three=({l})=><div className="three">{l.map(([i,t])=><div key={t}><span><Icon n={i}/></span><b>{t}</b></div>)}</div>;
@@ -16,9 +18,9 @@ export default function Home(){
  const send=e=>{e.preventDefault();const d=new FormData(e.target);
   location.href=`mailto:info@ioomglobal.com?subject=Course enquiry&body=${encodeURIComponent([...d].map(x=>x.join(": ")).join("\n"))}`};
  return <>
- <header><img src={img("logo")} alt="IOOM Global"/>
+ <header><img src="/img/logo-new.webp" alt="IOOM Global"/>
   <button className="menu" aria-label="Menu" aria-expanded={open} onClick={()=>setOpen(!open)}>☰</button>
-  <nav className={open?"open":""}>{nav.map(([t,h])=><a key={h} href={"#"+h} onClick={()=>setOpen(false)}>{t}</a>)}<a className="btn blue" href="#contact">Enquire Now</a></nav></header>
+  <nav className={open?"open":""}>{nav.map(([t,h])=><Link key={t} href={h} onClick={()=>setOpen(false)}>{t}</Link>)}<a className="btn blue" href="#contact" onClick={()=>setOpen(false)}>Enquire Now</a></nav></header>
  <section id="home" className="hero" onMouseEnter={()=>setPause(true)} onMouseLeave={()=>setPause(false)}>
   {slides.map(([p,a,b,c],i)=><div key={p} className={"slide"+(i===s?" on":"")} inert={i!==s}>
    <div className="pic" style={{backgroundImage:`url(${img(p)})`}}/>
@@ -37,8 +39,8 @@ export default function Home(){
    <p style={{marginTop:14}}>With practical industry exposure and professional guidance supported by the experience of the OBM Group, IOOM Global focuses on developing job-ready skills and workplace confidence. Our approach combines classroom learning, online training, practical assignments and real-world business case studies.</p>
    <Three l={[["bank","Professional Training Institute"],["people","Business-Focused Curriculum"],["growth","Job-Ready Skills"]]}/></div></section>
  <section id="programs" className="wrap"><style>{`
-   .card{height:280px}
-   #programs{padding-top:24px;padding-bottom:24px}
+   .card{height:235px}
+   #programs{padding-top:24px;padding-bottom:64px}
    .card>img{height:100px}
    .card .body{inset:90px 0 0;padding:8px 12px}
    .card .body .title{margin-bottom:6px}
@@ -64,8 +66,8 @@ export default function Home(){
    <ul className="approach">{["Demonstrations of accounting and business software","Industry-oriented classroom sessions and online learning","Practical assignments and case studies","Sample business transactions and accounting exercises","Financial reporting and MIS preparation","Audit documentation exercises","UAE VAT, Corporate Tax and e-Invoicing exercises","Business communication and workplace preparation","Assessments and performance feedback"].map((t,i)=><li key={t} style={{"--d":.3+i*.12+"s"}}>{t}</li>)}</ul>
    <Three l={[["gear","Hands-on Training"],["layers","Business Case Studies"],["laptop","Tools & Software Exposure"]]}/></div>
   <style>{`
-   .approach{margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
-   .approach li{font-size:.82rem;line-height:1.35}
+   .approach{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+   .approach li{font-size:.84rem;line-height:1.4}
    .approach li:last-child{grid-column:1/-1}
    @media(min-width:1001px){.learn{grid-template-columns:2fr 3fr}}
    .learn>div{padding:28px 3vw}.learn h2{margin-bottom:8px}.learn h3{margin-top:14px!important;font-size:1rem}
@@ -73,7 +75,7 @@ export default function Home(){
    .learn .three{margin-top:14px;gap:8px}.learn .three>div{padding:8px 6px;font-size:.82rem}.learn .three span{font-size:28px}
    @media(max-width:1000px){.learn>img{contain:none;max-height:260px}}
    @media(max-width:560px){.approach{grid-template-columns:1fr}}
-   .approach li{padding:6px 10px;border-radius:10px;background:#ffffff14;border-left:4px solid var(--gold);transition:translate .3s,background .3s,color .3s}
+   .approach li{padding:10px 14px;border-radius:10px;background:#ffffff14;border-left:4px solid var(--gold);transition:translate .3s,background .3s,color .3s}
    .learn .rv.in .approach li{animation:up .6s var(--d) both}
    .approach li:hover{translate:10px 0;background:#fff;color:var(--navy)}
   `}</style></section>
@@ -100,15 +102,19 @@ export default function Home(){
  <section className="wrap"><h2 className="rv">Why choose IOOM Global?</h2><div className="whys">{why.map((t,i)=><div key={t} className={"why rv "+(i%2?"right":"left")}><i>✓</i>{t}</div>)}</div></section>
  <section className="wrap"><Head k="What Our Learners Say" t="Learner Experiences"><div>{[["‹",2,"Previous"],["›",1,"Next"]].map(([c,n,l])=><button key={c} className="arrow" aria-label={l} onClick={()=>setR((r+n)%3)}>{c}</button>)}</div></Head>
   <div className="cols">{reviews.map((_,i)=>{const [q,n,j]=reviews[(i+r)%3];return <blockquote key={n+r} className="pop" style={{"--d":i*.15+"s"}}><p>“{q}”</p><b>{n}</b><small>{j}</small></blockquote>})}</div></section>
- <section id="blog" className="wrap"><Head k="Latest Insights" t="Articles & Updates"><a className="btn blue" href="/#">View All Articles →</a></Head>
+ <section id="blog" className="wrap"><Head k="Latest Insights" t="Articles & Updates"><Link className="btn blue" href="/blog">View All Articles →</Link></Head>
   <div className="cols">{articles.map(([t,d],i)=><article key={t} className="post rv" style={{"--d":i*.15+"s"}}><div><img src={img("a"+i)} alt=""/></div><h3>{t}</h3><small><Icon n="cal"/> {d}</small></article>)}</div></section>
  <section id="contact" className="cta"><div className="wrap two rv"><div><h2>Take the Next Step in Your Professional Journey</h2><p>Get course details, batch information and personalised guidance from our training team.</p></div>
   <form onSubmit={send}><input name="Name" placeholder="Your Name" required/><input name="Phone" type="tel" placeholder="Phone Number" required/><input name="Email" type="email" placeholder="Email Address" required/>
-   <select name="Programme" defaultValue=""><option value="">Select Programme</option>{programs.map(p=><option key={p[1]}>{p[1]}</option>)}</select><button className="btn">Enquire Now →</button></form></div></section>
+   <select name="Programme" defaultValue=""><option value="">Select Programmes</option>{programs.map(p=><option key={p[1]}>{p[1]}</option>)}</select><button className="btn">Enquire Now →</button></form></div></section>
  <footer><div className="wrap fgrid">
-  <div><img className="flogo" src={img("logo")} alt="IOOM Global"/><p>Practical Business &amp; Professional Training</p><p className="soc">{["in","ig","f","▶"].map(x=><a key={x} href="#">{x}</a>)}</p></div>
-  <div><h3>Quick Links</h3>{nav.map(([t,h])=><a key={h} href={"#"+h}>{t}</a>)}<a href="#career">Corporate Training</a></div>
+  <div><img className="flogo" src="/img/logo-new.webp" alt="IOOM Global" style={{background:"none",padding:0}}/><p>Practical Business &amp; Professional Training</p><p className="soc">{["in","ig","f","▶"].map(x=><a key={x} href="#">{x}</a>)}</p></div>
+  <div><h3>Quick Links</h3>{nav.map(([t,h])=><Link key={t} href={h}>{t}</Link>)}<a href="#career">Corporate Training</a></div>
   <div className="fprog"><h3>Training Programmes</h3><div>{programs.map((p,n)=><a key={p[1]} href="#programs"><img src={img(p[3])} alt=""/>{p[1]}</a>)}</div></div></div>
  <div className="wrap bar"><span><Icon n="pin"/> IOOM Global – Institute of Own Management</span><a href={"tel:"+PHONE.replace(/ /g,"")}><Icon n="phone"/> {PHONE}</a><a href="mailto:info@ioomglobal.com"><Icon n="mail"/> info@ioomglobal.com</a><span><Icon n="globe"/> www.ioomglobal.com</span></div>
  <p className="dev">Developed by <a href={DEV.url}>{DEV.name}</a></p></footer>
+ <div className="float">
+  <a className="call" href={"tel:"+PHONE.replace(/ /g,"")} aria-label="Call Us"><Icon n="phone"/></a>
+  <a className="wa" href={"https://wa.me/"+PHONE.replace(/\D/g,"")} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5.1-1.3A10 10 0 1012 2zm5.7 14.1c-.2.7-1.4 1.3-1.9 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3 0-1.4.7-2.1 1-2.4.3-.3.6-.4.8-.4h.6c.2 0 .5-.1.7.5.3.6.9 2.2 1 2.4.1.2.1.4 0 .6-.1.2-.2.4-.4.6-.2.2-.3.4-.5.5-.2.2-.3.4-.1.7.2.3.9 1.5 2 2.5 1.4 1.2 2.5 1.6 2.9 1.8.3.1.5.1.7-.1.2-.2.9-1 1.1-1.4.2-.3.5-.3.8-.2.3.1 2 .9 2.3 1.1.3.2.6.2.7.4.1.2.1.9-.1 1.6z"/></svg></a>
+ </div>
  </>}

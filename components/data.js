@@ -4,7 +4,7 @@ export const slides=[["hero1","Practical Skills.","Professional Excellence.","Ca
 export const features=[["ribbon","Industry-Relevant Training"],["cap","Practical Assignments"],["target","Real-World Case Studies"],["people","Professional Guidance"]];
 
 export const programs=[
-["calc", "Accounts & Finance Management", "Practical accounting from daily bookkeeping to financial statements and reporting, and understand how businesses manage money, analyse performance and make financial decisions.", "p0"],
+["calc", "Accounts & Finance Management", "Practical accounting, financial reporting and money management for better business decisions.", "p0"],
 
 ["search", "Audit Management", "Learn practical procedures involved in internal audit, external audit support and financial control.", "p1"],
 
